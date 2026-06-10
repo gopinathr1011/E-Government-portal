@@ -1,0 +1,759 @@
+
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Governance Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..ooGG2XAMwMRrk1aE.EDSUL2zvgyiy6FhQT8oq2FNz__yn_QDfSzwJjldBtXVgsicy4qylqATU_nfeXvAc3HcyjUhNumpSidSnbTzvJ3m4FMAydRrhOzfIiz8u20wMm53qJG7OZI_l9rRDUmbuAkHv-tNUDdLKQvmXxFrR.tKNZtPIwD2tvGIIten74TA/element_sdk.js?pin_id=9c619dc326bccd74fda34647e85e0a90"></script>
+  <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..ooGG2XAMwMRrk1aE.EDSUL2zvgyiy6FhQT8oq2FNz__yn_QDfSzwJjldBtXVgsicy4qylqATU_nfeXvAc3HcyjUhNumpSidSnbTzvJ3m4FMAydRrhOzfIiz8u20wMm53qJG7OZI_l9rRDUmbuAkHv-tNUDdLKQvmXxFrR.tKNZtPIwD2tvGIIten74TA/data_sdk.js?pin_id=9c619dc326bccd74fda34647e85e0a90"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Source Sans 3', sans-serif; }
+    .gradient-hero { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #1e3a5f 100%); }
+    .service-card { transition: all 0.3s ease; }
+    .service-card:hover { transform: translateY(-4px); }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #f59e0b; transition: width 0.3s; }
+    .nav-link:hover::after { width: 100%; }
+    .form-input:focus { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3); }
+    .modal-overlay { backdrop-filter: blur(4px); }
+    .admin-sidebar { width: 280px; }
+    .admin-sidebar-link { transition: all 0.2s; }
+    .admin-sidebar-link:hover { background: rgba(255, 255, 255, 0.1); }
+    .admin-sidebar-link.active { background: rgba(245, 158, 11, 0.2); border-right: 3px solid #f59e0b; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+ <script src="/codelet/eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..ooGG2XAMwMRrk1aE.EDSUL2zvgyiy6FhQT8oq2FNz__yn_QDfSzwJjldBtXVgsicy4qylqATU_nfeXvAc3HcyjUhNumpSidSnbTzvJ3m4FMAydRrhOzfIiz8u20wMm53qJG7OZI_l9rRDUmbuAkHv-tNUDdLKQvmXxFrR.tKNZtPIwD2tvGIIten74TA/telemetry_sdk.js?pin_id=9c619dc326bccd74fda34647e85e0a90"></script></head>
+ <body class="h-full bg-slate-50">
+  <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Login Screen -->
+   <div id="login-screen" class="w-full min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+     <div class="bg-white rounded-2xl shadow-2xl p-8">
+      <div class="text-center mb-8">
+       <div class="w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-slate-900" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l6.9 3.45L12 11.09 5.1 7.63 12 4.18zM4 8.82l7 3.5v7.36l-7-3.5V8.82zm9 10.86v-7.36l7-3.5v7.36l-7 3.5z" />
+        </svg>
+       </div>
+       <h1 class="text-3xl font-bold text-slate-900">E-Governance Portal</h1>
+       <p class="text-slate-600 text-sm mt-2">Admin &amp; Citizen Access</p>
+      </div>
+      <div class="space-y-4 mb-6"><button onclick="switchLoginMode('citizen')" id="citizen-tab" class="w-full py-2 px-4 rounded-lg font-medium transition-all bg-amber-500 text-slate-900"> Citizen Portal </button> <button onclick="switchLoginMode('admin')" id="admin-tab" class="w-full py-2 px-4 rounded-lg font-medium transition-all bg-slate-200 text-slate-700 hover:bg-slate-300"> Admin Login </button>
+      </div><!-- Citizen Login -->
+      <div id="citizen-login" class="space-y-4">
+       <p class="text-slate-600 text-center text-sm">No login required! Click below to access citizen services.</p><button onclick="enterCitizenPortal()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold py-3 rounded-lg transition-colors"> Enter Citizen Portal </button>
+      </div><!-- Admin Login -->
+      <div id="admin-login" class="hidden space-y-4">
+       <div><label for="admin-username" class="block text-sm font-medium text-slate-700 mb-1">Username</label> <input type="text" id="admin-username" placeholder="Enter username" class="form-input w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500">
+       </div>
+       <div><label for="admin-password" class="block text-sm font-medium text-slate-700 mb-1">Password</label> <input type="password" id="admin-password" placeholder="Enter password" class="form-input w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500">
+       </div>
+       <div id="login-error" class="hidden bg-red-50 text-red-700 px-4 py-3 rounded-lg text-sm"></div>
+       <p class="text-xs text-slate-500">Demo: Username: <strong>admin</strong> | Password: <strong>admin123</strong></p><button onclick="adminLogin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-lg transition-colors"> Login to Admin Panel </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Citizen Portal -->
+   <div id="citizen-portal" class="hidden w-full">
+    <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-lg">
+     <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-amber-500 rounded-lg flex items-center justify-center">
+         <svg class="w-8 h-8 text-slate-900" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l6.9 3.45L12 11.09 5.1 7.63 12 4.18zM4 8.82l7 3.5v7.36l-7-3.5V8.82zm9 10.86v-7.36l7-3.5v7.36l-7 3.5z" />
+         </svg>
+        </div>
+        <div>
+         <h1 id="header-title" class="text-xl font-bold tracking-tight">E-Governance Portal</h1>
+         <p id="header-tagline" class="text-xs text-slate-400">Empowering Citizens, Enabling Services</p>
+        </div>
+       </div>
+       <nav class="hidden md:flex items-center gap-6"><button onclick="showCitizenSection('home')" class="nav-link text-sm font-medium hover:text-amber-400 transition-colors">Home</button> <button onclick="showCitizenSection('services')" class="nav-link text-sm font-medium hover:text-amber-400 transition-colors">Services</button> <button onclick="showCitizenSection('track')" class="nav-link text-sm font-medium hover:text-amber-400 transition-colors">Track</button> <button onclick="showCitizenSection('applications')" class="nav-link text-sm font-medium hover:text-amber-400 transition-colors">My Apps</button> <button onclick="backToLogin()" class="text-sm font-medium bg-red-600 hover:bg-red-700 px-4 py-2 rounded transition-colors">Back</button>
+       </nav><button onclick="toggleMobileMenu()" class="md:hidden p-2 hover:bg-slate-800 rounded-lg">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button>
+      </div>
+     </div>
+     <div id="mobile-menu" class="hidden md:hidden bg-slate-800 px-4 py-3">
+      <div class="flex flex-col gap-2"><button onclick="showCitizenSection('home'); toggleMobileMenu();" class="text-left py-2 px-3 rounded hover:bg-slate-700 transition-colors">Home</button> <button onclick="showCitizenSection('services'); toggleMobileMenu();" class="text-left py-2 px-3 rounded hover:bg-slate-700 transition-colors">Services</button> <button onclick="showCitizenSection('track'); toggleMobileMenu();" class="text-left py-2 px-3 rounded hover:bg-slate-700 transition-colors">Track</button> <button onclick="showCitizenSection('applications'); toggleMobileMenu();" class="text-left py-2 px-3 rounded hover:bg-slate-700 transition-colors">My Applications</button> <button onclick="backToLogin()" class="text-left py-2 px-3 rounded hover:bg-red-600 transition-colors text-red-300">Back to Login</button>
+      </div>
+     </div>
+    </header>
+    <main class="w-full"><!-- Home Section -->
+     <section id="citizen-home-section" class="w-full">
+      <div class="gradient-hero text-white py-16 px-4">
+       <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Government Services at Your Fingertips</h2>
+        <p class="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">Access certificates, file grievances, track applications, and more — all from one secure platform available 24/7.</p>
+        <div class="flex flex-wrap justify-center gap-4"><button onclick="showCitizenSection('services')" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-8 py-3 rounded-lg transition-colors shadow-lg"> Explore Services </button> <button onclick="showCitizenSection('track')" class="bg-white/10 hover:bg-white/20 border border-white/30 px-8 py-3 rounded-lg transition-colors"> Track Application </button>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white py-8 px-4 shadow-sm">
+       <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div>
+         <p class="text-3xl font-bold text-slate-900">50+</p>
+         <p class="text-sm text-slate-600">Services</p>
+        </div>
+        <div>
+         <p class="text-3xl font-bold text-slate-900">24/7</p>
+         <p class="text-sm text-slate-600">Access</p>
+        </div>
+        <div>
+         <p class="text-3xl font-bold text-slate-900">100%</p>
+         <p class="text-sm text-slate-600">Paperless</p>
+        </div>
+        <div>
+         <p class="text-3xl font-bold text-slate-900">Secure</p>
+         <p class="text-sm text-slate-600">Data Protected</p>
+        </div>
+       </div>
+      </div>
+      <div class="py-12 px-4">
+       <div class="max-w-6xl mx-auto">
+        <h3 id="services-title" class="text-2xl font-bold text-slate-900 text-center mb-8">Popular Services</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4"><button onclick="openServiceForm('birth')" class="service-card bg-white p-6 rounded-xl shadow-md hover:shadow-xl text-center group">
+          <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-emerald-200 transition-colors">
+           <span class="text-2xl">👶</span>
+          </div><p class="font-semibold text-slate-900">Birth Certificate</p></button> <button onclick="openServiceForm('income')" class="service-card bg-white p-6 rounded-xl shadow-md hover:shadow-xl text-center group">
+          <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-200 transition-colors">
+           <span class="text-2xl">💼</span>
+          </div><p class="font-semibold text-slate-900">Income Cert</p></button> <button onclick="openServiceForm('residence')" class="service-card bg-white p-6 rounded-xl shadow-md hover:shadow-xl text-center group">
+          <div class="w-14 h-14 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-purple-200 transition-colors">
+           <span class="text-2xl">🏠</span>
+          </div><p class="font-semibold text-slate-900">Residence</p></button> <button onclick="openServiceForm('grievance')" class="service-card bg-white p-6 rounded-xl shadow-md hover:shadow-xl text-center group">
+          <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-red-200 transition-colors">
+           <span class="text-2xl">📝</span>
+          </div><p class="font-semibold text-slate-900">Grievance</p></button>
+        </div>
+       </div>
+      </div>
+     </section><!-- Services Section -->
+     <section id="citizen-services-section" class="hidden py-12 px-4">
+      <div class="max-w-6xl mx-auto">
+       <h2 class="text-3xl font-bold text-slate-900 text-center mb-2">All Government Services</h2>
+       <p class="text-slate-600 text-center mb-8">Select a service to begin your application</p>
+       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Certificates -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+         <div class="bg-emerald-600 px-6 py-4">
+          <h3 class="text-white font-semibold text-lg">Certificates</h3>
+         </div>
+         <div class="p-4 space-y-2"><button onclick="openServiceForm('birth')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">👶</span><span>Birth Certificate</span> </button> <button onclick="openServiceForm('death')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">📜</span><span>Death Certificate</span> </button> <button onclick="openServiceForm('marriage')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">💍</span><span>Marriage Certificate</span> </button>
+         </div>
+        </div><!-- Income & Caste -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+         <div class="bg-blue-600 px-6 py-4">
+          <h3 class="text-white font-semibold text-lg">Income &amp; Caste</h3>
+         </div>
+         <div class="p-4 space-y-2"><button onclick="openServiceForm('income')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">💼</span><span>Income Certificate</span> </button> <button onclick="openServiceForm('caste')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">📋</span><span>Caste Certificate</span> </button> <button onclick="openServiceForm('domicile')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">🏛️</span><span>Domicile Certificate</span> </button>
+         </div>
+        </div><!-- Property & Residence -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+         <div class="bg-purple-600 px-6 py-4">
+          <h3 class="text-white font-semibold text-lg">Property &amp; Residence</h3>
+         </div>
+         <div class="p-4 space-y-2"><button onclick="openServiceForm('residence')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">🏠</span><span>Residence Certificate</span> </button> <button onclick="openServiceForm('property')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">🏢</span><span>Property Tax Payment</span> </button> <button onclick="openServiceForm('landrecord')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">📄</span><span>Land Records</span> </button>
+         </div>
+        </div><!-- Utilities -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+         <div class="bg-amber-600 px-6 py-4">
+          <h3 class="text-white font-semibold text-lg">Utilities</h3>
+         </div>
+         <div class="p-4 space-y-2"><button onclick="openServiceForm('water')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">💧</span><span>Water Connection</span> </button> <button onclick="openServiceForm('electricity')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">⚡</span><span>Electricity Services</span> </button> <button onclick="openServiceForm('sewage')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">🔧</span><span>Sewage &amp; Drainage</span> </button>
+         </div>
+        </div><!-- Grievance -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+         <div class="bg-red-600 px-6 py-4">
+          <h3 class="text-white font-semibold text-lg">Grievance Redressal</h3>
+         </div>
+         <div class="p-4 space-y-2"><button onclick="openServiceForm('grievance')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">📝</span><span>File a Grievance</span> </button> <button onclick="openServiceForm('complaint')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">⚠️</span><span>Public Complaint</span> </button> <button onclick="openServiceForm('feedback')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">💬</span><span>Feedback &amp; Suggestions</span> </button>
+         </div>
+        </div><!-- Welfare -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+         <div class="bg-teal-600 px-6 py-4">
+          <h3 class="text-white font-semibold text-lg">Welfare Schemes</h3>
+         </div>
+         <div class="p-4 space-y-2"><button onclick="openServiceForm('pension')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">👴</span><span>Pension Schemes</span> </button> <button onclick="openServiceForm('scholarship')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">🎓</span><span>Scholarships</span> </button> <button onclick="openServiceForm('ration')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-slate-100 transition-colors flex items-center gap-3"> <span class="text-xl">🍚</span><span>Ration Card</span> </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Track Section -->
+     <section id="citizen-track-section" class="hidden py-12 px-4">
+      <div class="max-w-2xl mx-auto">
+       <div class="bg-white rounded-2xl shadow-lg p-8">
+        <div class="text-center mb-8">
+         <h2 class="text-2xl font-bold text-slate-900">Track Your Application</h2>
+        </div>
+        <div class="space-y-4">
+         <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">Reference ID</label> <input type="text" id="track-reference" placeholder="e.g., EGP-2024-XXXXX" class="form-input w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500">
+         </div><button onclick="trackApplication()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-lg">Track Status</button>
+        </div>
+        <div id="track-result" class="hidden mt-8"></div>
+       </div>
+      </div>
+     </section><!-- Applications Section -->
+     <section id="citizen-applications-section" class="hidden py-12 px-4">
+      <div class="max-w-4xl mx-auto">
+       <h2 class="text-2xl font-bold text-slate-900 mb-6">My Applications</h2>
+       <div id="citizen-applications-list" class="space-y-4">
+        <div class="bg-white rounded-xl p-8 text-center shadow-md">
+         <p class="text-slate-600">No applications yet.</p>
+        </div>
+       </div>
+      </div>
+     </section>
+    </main><!-- Service Modal -->
+    <div id="service-modal" class="hidden fixed inset-0 z-50 modal-overlay bg-black/50 flex items-center justify-center p-4">
+     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white border-b px-6 py-4 flex items-center justify-between">
+       <h3 id="modal-title" class="text-xl font-bold text-slate-900">Apply for Service</h3><button onclick="closeModal()" class="p-2 hover:bg-slate-100 rounded-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg></button>
+      </div>
+      <form id="service-form" class="p-6 space-y-4"><input type="hidden" id="service-type" value="">
+       <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Full Name *</label> <input type="text" id="full-name" required class="form-input w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500">
+       </div>
+       <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Email *</label> <input type="email" id="email" required class="form-input w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500">
+       </div>
+       <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Phone *</label> <input type="tel" id="phone" required class="form-input w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500">
+       </div>
+       <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Address *</label> <textarea id="address" rows="2" required class="form-input w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500 resize-none"></textarea>
+       </div>
+       <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Details</label> <textarea id="description" rows="3" class="form-input w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500 resize-none"></textarea>
+       </div>
+       <div id="form-error" class="hidden bg-red-50 text-red-700 px-4 py-3 rounded-lg text-sm"></div><button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold py-3 rounded-lg">Submit Application</button>
+      </form>
+     </div>
+    </div><!-- Success Toast -->
+    <div id="success-toast" class="hidden fixed bottom-6 right-6 bg-emerald-600 text-white px-6 py-4 rounded-xl shadow-lg z-50 max-w-sm">
+     <p class="font-semibold">Application Submitted!</p>
+     <p id="toast-reference" class="text-sm text-emerald-100 mt-1"></p>
+    </div>
+   </div><!-- Admin Panel -->
+   <div id="admin-panel" class="hidden w-full h-full flex">
+    <div class="admin-sidebar bg-slate-900 text-white flex flex-col">
+     <div class="p-6 border-b border-slate-800">
+      <div class="flex items-center gap-3 mb-2">
+       <div class="w-10 h-10 bg-amber-500 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-slate-900" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l6.9 3.45L12 11.09 5.1 7.63 12 4.18zM4 8.82l7 3.5v7.36l-7-3.5V8.82zm9 10.86v-7.36l7-3.5v7.36l-7 3.5z" />
+        </svg>
+       </div>
+       <div>
+        <h2 class="font-bold">Admin Panel</h2>
+        <p class="text-xs text-slate-400">Management System</p>
+       </div>
+      </div>
+     </div>
+     <nav class="flex-1 p-4 space-y-2"><button onclick="showAdminSection('dashboard')" class="admin-sidebar-link active w-full text-left px-4 py-3 rounded-lg flex items-center gap-3">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" />
+       </svg><span>Dashboard</span> </button> <button onclick="showAdminSection('applications')" class="admin-sidebar-link w-full text-left px-4 py-3 rounded-lg flex items-center gap-3">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+       </svg><span>Applications</span> </button> <button onclick="showAdminSection('analytics')" class="admin-sidebar-link w-full text-left px-4 py-3 rounded-lg flex items-center gap-3">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+       </svg><span>Analytics</span> </button>
+     </nav>
+     <div class="p-4 border-t border-slate-800"><button onclick="adminLogout()" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+       </svg> Logout </button>
+     </div>
+    </div>
+    <div class="flex-1 flex flex-col overflow-auto">
+     <header class="bg-white border-b border-slate-200 px-8 py-4 shadow-sm">
+      <div class="flex items-center justify-between">
+       <h1 id="admin-page-title" class="text-2xl font-bold text-slate-900">Dashboard</h1>
+       <div class="flex items-center gap-4">
+        <div class="text-right">
+         <p class="text-sm font-medium text-slate-900">Admin User</p>
+         <p class="text-xs text-slate-600">Logged in</p>
+        </div>
+        <div class="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-slate-900 font-bold">
+         A
+        </div>
+       </div>
+      </div>
+     </header>
+     <main class="flex-1 p-8 space-y-6 overflow-auto"><!-- Dashboard Section -->
+      <section id="admin-dashboard-section" class="space-y-6">
+       <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-md border-l-4 border-amber-500">
+         <p class="text-slate-600 text-sm">Total Applications</p>
+         <p id="stat-total" class="text-3xl font-bold text-slate-900 mt-2">0</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md border-l-4 border-blue-500">
+         <p class="text-slate-600 text-sm">Submitted</p>
+         <p id="stat-submitted" class="text-3xl font-bold text-slate-900 mt-2">0</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md border-l-4 border-amber-600">
+         <p class="text-slate-600 text-sm">Processing</p>
+         <p id="stat-processing" class="text-3xl font-bold text-slate-900 mt-2">0</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md border-l-4 border-emerald-500">
+         <p class="text-slate-600 text-sm">Approved</p>
+         <p id="stat-approved" class="text-3xl font-bold text-slate-900 mt-2">0</p>
+        </div>
+       </div>
+       <div class="bg-white rounded-xl p-6 shadow-md">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Recent Applications</h3>
+        <div id="admin-recent-apps" class="space-y-3">
+         <p class="text-slate-600 text-center py-8">No applications yet</p>
+        </div>
+       </div>
+      </section><!-- Applications Section -->
+      <section id="admin-applications-section" class="hidden space-y-6">
+       <div class="bg-white rounded-xl p-6 shadow-md">
+        <div class="flex items-center justify-between mb-6">
+         <h3 class="text-lg font-bold text-slate-900">All Applications</h3>
+         <div class="flex gap-2"><select id="filter-status" onchange="filterApplications()" class="px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500"> <option value="">All Status</option> <option value="Submitted">Submitted</option> <option value="Processing">Processing</option> <option value="Approved">Approved</option> <option value="Rejected">Rejected</option> </select> <input type="text" id="search-app" placeholder="Search by ID or name..." onkeyup="filterApplications()" class="px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500 w-64">
+         </div>
+        </div>
+        <div class="overflow-x-auto">
+         <table class="w-full">
+          <thead class="bg-slate-50 border-b">
+           <tr>
+            <th class="px-6 py-3 text-left text-sm font-semibold text-slate-900">Ref ID</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold text-slate-900">Name</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold text-slate-900">Service</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold text-slate-900">Date</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold text-slate-900">Status</th>
+            <th class="px-6 py-3 text-left text-sm font-semibold text-slate-900">Action</th>
+           </tr>
+          </thead>
+          <tbody id="admin-apps-table" class="divide-y">
+           <tr>
+            <td colspan="6" class="px-6 py-8 text-center text-slate-600">No applications</td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+       </div>
+      </section><!-- Analytics Section -->
+      <section id="admin-analytics-section" class="hidden space-y-6">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-md">
+         <h3 class="text-lg font-bold text-slate-900 mb-4">Applications by Status</h3>
+         <div id="status-breakdown" class="space-y-3">
+          <p class="text-slate-600 text-center py-8">No data</p>
+         </div>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-md">
+         <h3 class="text-lg font-bold text-slate-900 mb-4">Top Services</h3>
+         <div id="services-breakdown" class="space-y-3">
+          <p class="text-slate-600 text-center py-8">No data</p>
+         </div>
+        </div>
+       </div>
+      </section>
+     </main>
+    </div>
+   </div><!-- Application Details Modal -->
+   <div id="app-details-modal" class="hidden fixed inset-0 z-50 modal-overlay bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+     <div class="sticky top-0 bg-white border-b px-6 py-4 flex items-center justify-between">
+      <h3 class="text-xl font-bold text-slate-900">Application Details</h3><button onclick="closeDetailsModal()" class="p-2 hover:bg-slate-100 rounded-lg">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div class="p-6 space-y-4">
+      <div id="app-details-content" class="space-y-4"></div>
+      <div class="border-t pt-4"><label class="block text-sm font-medium text-slate-700 mb-2">Update Status</label>
+       <div class="flex gap-2 mb-4"><select id="new-status" class="flex-1 px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500"> <option value="Submitted">Submitted</option> <option value="Processing">Processing</option> <option value="Approved">Approved</option> <option value="Rejected">Rejected</option> </select> <button onclick="updateApplicationStatus()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-6 py-2 rounded-lg transition-colors">Update</button>
+       </div><label class="block text-sm font-medium text-slate-700 mb-2">Admin Notes</label> <textarea id="admin-notes" rows="3" placeholder="Add internal notes..." class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-amber-500 resize-none"></textarea> <button onclick="saveAdminNotes()" class="mt-2 w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 rounded-lg">Save Notes</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    let allApplications = [];
+    let currentAdmin = null;
+    let selectedApplication = null;
+
+    const serviceLabels = {
+      birth: 'Birth Certificate', death: 'Death Certificate', marriage: 'Marriage Certificate',
+      income: 'Income Certificate', caste: 'Caste Certificate', domicile: 'Domicile Certificate',
+      residence: 'Residence Certificate', property: 'Property Tax', landrecord: 'Land Records',
+      water: 'Water Connection', electricity: 'Electricity', sewage: 'Sewage',
+      grievance: 'Grievance', complaint: 'Complaint', feedback: 'Feedback',
+      pension: 'Pension', scholarship: 'Scholarship', ration: 'Ration Card'
+    };
+
+    const defaultConfig = {
+      portal_title: 'E-Governance Portal',
+      portal_tagline: 'Empowering Citizens, Enabling Services',
+      services_heading: 'Popular Services',
+      footer_text: '© 2024 E-Governance Portal.'
+    };
+
+    function switchLoginMode(mode) {
+      const citizenTab = document.getElementById('citizen-tab');
+      const adminTab = document.getElementById('admin-tab');
+      const citizenLogin = document.getElementById('citizen-login');
+      const adminLogin = document.getElementById('admin-login');
+
+      if (mode === 'citizen') {
+        citizenTab.className = 'w-full py-2 px-4 rounded-lg font-medium transition-all bg-amber-500 text-slate-900';
+        adminTab.className = 'w-full py-2 px-4 rounded-lg font-medium transition-all bg-slate-200 text-slate-700 hover:bg-slate-300';
+        citizenLogin.classList.remove('hidden');
+        adminLogin.classList.add('hidden');
+      } else {
+        adminTab.className = 'w-full py-2 px-4 rounded-lg font-medium transition-all bg-amber-500 text-slate-900';
+        citizenTab.className = 'w-full py-2 px-4 rounded-lg font-medium transition-all bg-slate-200 text-slate-700 hover:bg-slate-300';
+        adminLogin.classList.remove('hidden');
+        citizenLogin.classList.add('hidden');
+        document.getElementById('login-error').classList.add('hidden');
+      }
+    }
+
+    function enterCitizenPortal() {
+      renderCitizenApplications();
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('citizen-portal').classList.remove('hidden');
+      showCitizenSection('home');
+    }
+
+    function adminLogin() {
+      const username = document.getElementById('admin-username').value;
+      const password = document.getElementById('admin-password').value;
+      const errorEl = document.getElementById('login-error');
+
+      if (username === 'admin' && password === 'admin123') {
+        currentAdmin = username;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        showAdminSection('dashboard');
+        setTimeout(() => {
+          updateDashboard();
+          renderAdminApplications();
+        }, 100);
+      } else {
+        errorEl.textContent = 'Invalid credentials. Try admin/admin123';
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function backToLogin() {
+      document.getElementById('citizen-portal').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('admin-username').value = '';
+      document.getElementById('admin-password').value = '';
+      switchLoginMode('citizen');
+    }
+
+    function adminLogout() {
+      currentAdmin = null;
+      document.getElementById('admin-panel').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('admin-username').value = '';
+      document.getElementById('admin-password').value = '';
+      switchLoginMode('citizen');
+    }
+
+    function showCitizenSection(section) {
+      document.querySelectorAll('#citizen-portal main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`citizen-${section}-section`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function openServiceForm(serviceType) {
+      document.getElementById('service-type').value = serviceType;
+      document.getElementById('modal-title').textContent = `Apply for ${serviceLabels[serviceType] || 'Service'}`;
+      document.getElementById('service-modal').classList.remove('hidden');
+      document.getElementById('service-form').reset();
+      document.getElementById('form-error').classList.add('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('service-modal').classList.add('hidden');
+    }
+
+    function generateRefId() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let result = 'EGP-' + new Date().getFullYear() + '-';
+      for (let i = 0; i < 5; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return result;
+    }
+
+    function showInlineToast(msg) {
+      const toast = document.getElementById('success-toast');
+      toast.querySelector('p.font-semibold').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    document.getElementById('service-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (allApplications.length >= 999) {
+        document.getElementById('form-error').textContent = 'Maximum application limit reached. Please try again later.';
+        document.getElementById('form-error').classList.remove('hidden');
+        return;
+      }
+
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const refId = generateRefId();
+
+      const applicationData = {
+        service_type: document.getElementById('service-type').value,
+        full_name: document.getElementById('full-name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value,
+        description: document.getElementById('description').value || '',
+        status: 'Submitted',
+        reference_id: refId,
+        created_at: new Date().toISOString(),
+        admin_notes: ''
+      };
+
+      const result = await window.dataSdk.create(applicationData);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application';
+
+      if (result.isOk) {
+        closeModal();
+        document.getElementById('toast-reference').textContent = `Reference ID: ${refId}`;
+        const toast = document.getElementById('success-toast');
+        toast.querySelector('p.font-semibold').textContent = 'Application Submitted!';
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 5000);
+      } else {
+        document.getElementById('form-error').textContent = 'Failed to submit. Please try again.';
+        document.getElementById('form-error').classList.remove('hidden');
+      }
+    });
+
+    function trackApplication() {
+      const refId = document.getElementById('track-reference').value.trim();
+      const resultDiv = document.getElementById('track-result');
+      const app = allApplications.find(a => a.reference_id === refId);
+
+      if (app) {
+        const statusColor = app.status === 'Submitted' ? 'amber' : app.status === 'Processing' ? 'blue' : app.status === 'Approved' ? 'emerald' : 'red';
+        resultDiv.innerHTML = `<div class="bg-slate-50 rounded-xl p-6 border border-slate-200"><div class="flex items-center justify-between mb-4"><span class="font-mono text-sm bg-slate-200 px-3 py-1 rounded">${app.reference_id}</span><span class="bg-${statusColor}-100 text-${statusColor}-700 px-3 py-1 rounded-full text-sm font-medium">${app.status}</span></div><h4 class="font-semibold text-lg text-slate-900">${serviceLabels[app.service_type]}</h4><p class="text-slate-600 text-sm mt-1">Applicant: ${app.full_name}</p></div>`;
+      } else {
+        resultDiv.innerHTML = `<div class="bg-amber-50 text-amber-700 p-4 rounded-lg">No application found</div>`;
+      }
+      resultDiv.classList.remove('hidden');
+    }
+
+    function renderCitizenApplications() {
+      const container = document.getElementById('citizen-applications-list');
+      const apps = allApplications.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+      if (apps.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-xl p-8 text-center"><p class="text-slate-600">No applications yet</p></div>`;
+        return;
+      }
+
+      container.innerHTML = apps.map(app => {
+        const statusColor = app.status === 'Submitted' ? 'amber' : app.status === 'Processing' ? 'blue' : app.status === 'Approved' ? 'emerald' : 'red';
+        return `<div class="bg-white rounded-xl p-6 shadow-md"><div class="flex justify-between items-start mb-3"><div><p class="font-mono text-sm text-slate-500">${app.reference_id}</p><h4 class="font-semibold text-lg text-slate-900">${serviceLabels[app.service_type]}</h4></div><span class="bg-${statusColor}-100 text-${statusColor}-700 px-3 py-1 rounded-full text-sm font-medium">${app.status}</span></div><p class="text-sm text-slate-600">Submitted: ${new Date(app.created_at).toLocaleDateString()}</p></div>`;
+      }).join('');
+    }
+
+    function showAdminSection(section) {
+      document.querySelectorAll('#admin-panel main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`admin-${section}-section`).classList.remove('hidden');
+
+      const sidebarLinks = document.querySelectorAll('.admin-sidebar-link');
+      sidebarLinks.forEach(link => link.classList.remove('active'));
+
+      if (event && event.currentTarget) {
+        event.currentTarget.classList.add('active');
+      }
+
+      const titles = { dashboard: 'Dashboard', applications: 'Applications', analytics: 'Analytics' };
+      document.getElementById('admin-page-title').textContent = titles[section];
+    }
+
+    function updateDashboard() {
+      const apps = allApplications;
+      const submitted = apps.filter(a => a.status === 'Submitted').length;
+      const processing = apps.filter(a => a.status === 'Processing').length;
+      const approved = apps.filter(a => a.status === 'Approved').length;
+
+      document.getElementById('stat-total').textContent = apps.length;
+      document.getElementById('stat-submitted').textContent = submitted;
+      document.getElementById('stat-processing').textContent = processing;
+      document.getElementById('stat-approved').textContent = approved;
+
+      const recentContainer = document.getElementById('admin-recent-apps');
+      const recent = apps.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 5);
+
+      if (recent.length === 0) {
+        recentContainer.innerHTML = '<p class="text-slate-600 text-center py-8">No applications</p>';
+        return;
+      }
+
+      recentContainer.innerHTML = recent.map(app => {
+        const statusColor = app.status === 'Submitted' ? 'amber' : app.status === 'Processing' ? 'blue' : app.status === 'Approved' ? 'emerald' : 'red';
+        return `<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg"><div class="flex-1"><p class="font-mono text-sm text-slate-600">${app.reference_id}</p><p class="font-medium text-slate-900">${app.full_name}</p><p class="text-xs text-slate-600">${serviceLabels[app.service_type]}</p></div><span class="bg-${statusColor}-100 text-${statusColor}-700 px-3 py-1 rounded-full text-sm font-medium">${app.status}</span></div>`;
+      }).join('');
+
+      updateAnalytics();
+    }
+
+    function updateAnalytics() {
+      const apps = allApplications;
+      const statusBreakdown = document.getElementById('status-breakdown');
+      const statusCounts = { 'Submitted': 0, 'Processing': 0, 'Approved': 0, 'Rejected': 0 };
+      apps.forEach(app => { if (statusCounts.hasOwnProperty(app.status)) statusCounts[app.status]++; });
+
+      statusBreakdown.innerHTML = Object.entries(statusCounts).map(([status, count]) => {
+        const colors = { 'Submitted': 'amber', 'Processing': 'blue', 'Approved': 'emerald', 'Rejected': 'red' };
+        const percentage = apps.length > 0 ? Math.round((count / apps.length) * 100) : 0;
+        return `<div><div class="flex justify-between items-center mb-1"><span class="text-sm font-medium text-slate-900">${status}</span><span class="text-sm text-slate-600">${count} (${percentage}%)</span></div><div class="w-full bg-slate-200 rounded-full h-2"><div class="bg-${colors[status]}-500 h-2 rounded-full" style="width: ${percentage}%"></div></div></div>`;
+      }).join('');
+
+      const servicesBreakdown = document.getElementById('services-breakdown');
+      const serviceCounts = {};
+      apps.forEach(app => {
+        serviceCounts[app.service_type] = (serviceCounts[app.service_type] || 0) + 1;
+      });
+
+      servicesBreakdown.innerHTML = Object.entries(serviceCounts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([service, count]) => `<div class="flex justify-between items-center"><span class="text-sm font-medium text-slate-900">${serviceLabels[service] || service}</span><span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-semibold">${count}</span></div>`).join('');
+    }
+
+    function renderAdminApplications() {
+      const table = document.getElementById('admin-apps-table');
+      const apps = allApplications.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+      if (apps.length === 0) {
+        table.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-slate-600">No applications</td></tr>';
+        return;
+      }
+
+      table.innerHTML = apps.map(app => {
+        const statusColor = app.status === 'Submitted' ? 'amber' : app.status === 'Processing' ? 'blue' : app.status === 'Approved' ? 'emerald' : 'red';
+        return `<tr><td class="px-6 py-3 font-mono text-sm">${app.reference_id}</td><td class="px-6 py-3">${app.full_name}</td><td class="px-6 py-3 text-sm">${serviceLabels[app.service_type]}</td><td class="px-6 py-3 text-sm text-slate-600">${new Date(app.created_at).toLocaleDateString()}</td><td class="px-6 py-3"><span class="bg-${statusColor}-100 text-${statusColor}-700 px-3 py-1 rounded-full text-sm font-medium">${app.status}</span></td><td class="px-6 py-3"><button onclick="openDetailsModal('${app.__backendId}')" class="text-amber-600 hover:text-amber-700 font-medium text-sm">View</button></td></tr>`;
+      }).join('');
+    }
+
+    function filterApplications() {
+      const status = document.getElementById('filter-status').value;
+      const search = document.getElementById('search-app').value.toLowerCase();
+      const table = document.getElementById('admin-apps-table');
+      const apps = allApplications.filter(a => 
+        (!status || a.status === status) &&
+        (!search || a.reference_id.toLowerCase().includes(search) || a.full_name.toLowerCase().includes(search))
+      );
+
+      if (apps.length === 0) {
+        table.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-slate-600">No applications found</td></tr>';
+        return;
+      }
+
+      table.innerHTML = apps.map(app => {
+        const statusColor = app.status === 'Submitted' ? 'amber' : app.status === 'Processing' ? 'blue' : app.status === 'Approved' ? 'emerald' : 'red';
+        return `<tr><td class="px-6 py-3 font-mono text-sm">${app.reference_id}</td><td class="px-6 py-3">${app.full_name}</td><td class="px-6 py-3 text-sm">${serviceLabels[app.service_type]}</td><td class="px-6 py-3 text-sm text-slate-600">${new Date(app.created_at).toLocaleDateString()}</td><td class="px-6 py-3"><span class="bg-${statusColor}-100 text-${statusColor}-700 px-3 py-1 rounded-full text-sm font-medium">${app.status}</span></td><td class="px-6 py-3"><button onclick="openDetailsModal('${app.__backendId}')" class="text-amber-600 hover:text-amber-700 font-medium text-sm">View</button></td></tr>`;
+      }).join('');
+    }
+
+    function openDetailsModal(appId) {
+      selectedApplication = allApplications.find(a => a.__backendId === appId);
+      if (!selectedApplication) return;
+
+      const content = document.getElementById('app-details-content');
+      content.innerHTML = `<div class="grid grid-cols-2 gap-4"><div><p class="text-sm text-slate-600">Reference ID</p><p class="font-mono font-semibold text-slate-900">${selectedApplication.reference_id}</p></div><div><p class="text-sm text-slate-600">Service Type</p><p class="font-semibold text-slate-900">${serviceLabels[selectedApplication.service_type]}</p></div><div><p class="text-sm text-slate-600">Full Name</p><p class="font-semibold text-slate-900">${selectedApplication.full_name}</p></div><div><p class="text-sm text-slate-600">Email</p><p class="font-semibold text-slate-900">${selectedApplication.email}</p></div><div><p class="text-sm text-slate-600">Phone</p><p class="font-semibold text-slate-900">${selectedApplication.phone}</p></div><div><p class="text-sm text-slate-600">Submitted Date</p><p class="font-semibold text-slate-900">${new Date(selectedApplication.created_at).toLocaleDateString()}</p></div><div class="col-span-2"><p class="text-sm text-slate-600">Address</p><p class="font-semibold text-slate-900">${selectedApplication.address}</p></div><div class="col-span-2"><p class="text-sm text-slate-600">Description</p><p class="font-semibold text-slate-900">${selectedApplication.description || 'N/A'}</p></div></div>`;
+
+      document.getElementById('new-status').value = selectedApplication.status;
+      document.getElementById('admin-notes').value = selectedApplication.admin_notes || '';
+      document.getElementById('app-details-modal').classList.remove('hidden');
+    }
+
+    function closeDetailsModal() {
+      document.getElementById('app-details-modal').classList.add('hidden');
+    }
+
+    async function updateApplicationStatus() {
+      if (!selectedApplication) return;
+      const newStatus = document.getElementById('new-status').value;
+      selectedApplication.status = newStatus;
+      const result = await window.dataSdk.update(selectedApplication);
+      if (result.isOk) {
+        closeDetailsModal();
+        updateDashboard();
+        renderAdminApplications();
+      }
+    }
+
+    async function saveAdminNotes() {
+      if (!selectedApplication) return;
+      const btn = event.currentTarget;
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      selectedApplication.admin_notes = document.getElementById('admin-notes').value;
+      const result = await window.dataSdk.update(selectedApplication);
+      btn.disabled = false;
+      btn.textContent = 'Save Notes';
+      if (result.isOk) {
+        showInlineToast('Notes saved successfully');
+      }
+    }
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allApplications = Array.isArray(data) ? data : [];
+        renderCitizenApplications();
+        if (currentAdmin) {
+          renderAdminApplications();
+          updateDashboard();
+        }
+      }
+    };
+
+    async function initApp() {
+      const result = await window.dataSdk.init(dataHandler);
+      if (!result.isOk) {
+        console.error('Failed to init:', result.error);
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            document.getElementById('header-title').textContent = config.portal_title || defaultConfig.portal_title;
+            document.getElementById('header-tagline').textContent = config.portal_tagline || defaultConfig.portal_tagline;
+            document.getElementById('services-title').textContent = config.services_heading || defaultConfig.services_heading;
+          },
+          mapToCapabilities: () => ({ recolorables: [], borderables: [], fontEditable: undefined, fontSizeable: undefined }),
+          mapToEditPanelValues: (config) => new Map([
+            ['portal_title', config.portal_title || defaultConfig.portal_title],
+            ['portal_tagline', config.portal_tagline || defaultConfig.portal_tagline],
+            ['services_heading', config.services_heading || defaultConfig.services_heading],
+            ['footer_text', config.footer_text || defaultConfig.footer_text]
+          ])
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a094cfb50f413c28',t:'MTc4MTA1NzEyOQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
